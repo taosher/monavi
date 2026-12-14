@@ -2,7 +2,7 @@
 
 Public distribution mirror of the `monavi` Agent skill. It teaches coding agents
 how to use [monavi](https://monavi.app/) to drive the user's real browser through
-`monavi browser`, with explicit user approval and takeover.
+the `monavi` CLI and MCP tools, with explicit user approval and takeover.
 
 ## Install
 
@@ -12,15 +12,16 @@ npx skills add taosher/monavi --skill monavi -g
 
 ## Requirements
 
-Install the monavi CLI before the agent uses the skill:
+Install the monavi CLI and run setup before the agent uses the skill:
 
 ```bash
 npm i -g @zenlix/monavi
-monavi setup <pairing-code>
+monavi setup
 ```
 
-Generate the one-time pairing code from the monavi extension popup. After pairing,
-the agent can create browser tasks; each new task still requires approval in Chrome.
+`monavi setup` opens Chrome to guide extension installation (if needed) and
+pairs your CLI with a one-time verification code. After pairing, the agent can
+create browser tasks; each new task still requires approval in Chrome.
 
 ## Source of truth
 
