@@ -20,12 +20,23 @@ A 403, a Cloudflare challenge, an empty page, or a proxy timeout is a signal to 
 
 ```bash
 monavi navigate https://example.com
-monavi snapshot
+monavi snapshot --interactive-only
 monavi click e3
+monavi scroll down
 monavi snapshot
 ```
 
-The loop is: `navigate` → `snapshot` → act on `eN` refs → `snapshot` again after the page changes. Prefer snapshots over screenshots; capture a screenshot only when visual layout is required.
+The loop is: `navigate` to the starting site → `snapshot` → interact naturally (`click`, `scroll`, `fill`, `type`, `press`) on `eN` refs → `snapshot` again after the page changes. Prefer snapshots over screenshots; capture a screenshot only when visual layout is required.
+
+## Browse like a human
+
+The user watches your live session in Chrome. Interact with pages the way a person at a mouse and keyboard would:
+
+- **Navigate inside a site by clicking**: use `monavi navigate <url>` for the initial entry URL or when moving to an unrelated site. Once on a site, move between tabs, menus, links, search results, and pagination by calling `monavi click <eN>` on visible elements in the current tab.
+- **Scroll as you read**: when inspecting long lists, feeds, articles, READMEs, comments, or sections below the fold, call `monavi scroll down` (or `monavi scroll up`, `monavi scroll --ref <eN>`) as you progress through the page so the viewport follows what you are reading.
+- **Use real page controls for forms and search**: click search inputs and buttons with `monavi click <eN>`, hover menus with `monavi hover <eN>`, enter text with `monavi type <text>` or `monavi fill <eN> <value>`, and submit with `monavi press Enter` or clicking the submit control.
+- **Stay in one active tab**: keep browsing inside the active tab through clicks and in-page controls, reserving `monavi tabs new` for parallel pages you genuinely need side by side.
+- **Reserve `eval` for light inspection**: use `monavi eval` only for reading computed DOM state or values that snapshots and normal UI interaction cannot surface.
 
 ## Unified commands
 
@@ -38,6 +49,7 @@ The loop is: `navigate` → `snapshot` → act on `eN` refs → `snapshot` again
 - **Sandboxed script execution**: `monavi execute "const s = await snapshot(); return s.title;"` (QuickJS WASM sandbox with `page`, `snapshot()`, `ref()`, `handoff()`, `state`, `monavi.*`)
 - **Browser context (read-only, no tab opened)**: `monavi search bookmarks "Moodle"`, `monavi search history "Moodle" --sort frequent`
 - **Status & diagnostics**: `monavi -v`, `monavi status`, `monavi diagnose`, `monavi doctor`, `monavi report [--upload]`, `monavi tools`
+- **Updates**: `monavi update` updates the CLI and checks the Chrome extension version; when the extension is behind it opens the Chrome Web Store listing for production (or prints the latest ZIP URL on the testing channel). Use `monavi update --no-open` to only print the link.
 
 ## Sessions and cleanup
 
@@ -55,6 +67,7 @@ monavi tabs close --all
 - `monavi setup --print-mcp-token` prints the ready-to-paste remote cloud MCP JSON with the paired `Bearer <agent-token>`.
 - `monavi mcp --tools plain|execute|all` starts the local stdio MCP server exposing the exact same tools as the CLI and remote cloud MCP.
 - If a credential error or `AUTH_REQUIRED` appears, ask the user to run `monavi setup`.
+- If `UPGRADE_REQUIRED`, `PROTOCOL_VERSION_UNSUPPORTED`, or `EXTENSION_UNSUPPORTED` appears, ask the user to run `monavi update` (it updates the CLI and guides the Chrome extension update through the Chrome Web Store).
 - If `~/.monavi` cannot be written, set `MONAVI_HOME` to a writable directory.
 
 ## References

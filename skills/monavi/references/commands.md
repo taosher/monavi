@@ -9,7 +9,7 @@ All browser tools are identical across the CLI (`monavi <tool>`), local stdio MC
 - `monavi type <text> [--ref eN] [--delay <ms>]` — incremental typing.
 - `monavi press <key>` — press key or combo (`Enter`, `Escape`, `Tab`, `Control+a`).
 - `monavi select <eN|css> <value>` — select `<select>` option by value or label.
-- `monavi hover <eN|css>` / `monavi drag <from> <to>` / `monavi scroll <up|down|left|right>`
+- `monavi hover <eN|css>` / `monavi drag <from> <to>` / `monavi scroll [up|down|left|right] [--amount <px>] [--ref <eN>]`
 - `monavi wait_for [--text <t>] [--selector <css>] [--url <u>] [--ms <n>]`
 - `monavi dialog <accept|dismiss> [--prompt <text>]`
 - `monavi upload <files...> [--selector <css>]`
@@ -21,3 +21,4 @@ All browser tools are identical across the CLI (`monavi <tool>`), local stdio MC
 - `monavi execute "<js>" [--file <path>]` — run JS inside QuickJS WASM sandbox.
 - `monavi search bookmarks <query>` / `monavi search history <query> [--sort recent|frequent]`
 - `monavi -v` / `monavi status` / `monavi diagnose` / `monavi doctor` / `monavi report [--upload]` / `monavi tools`
+- `monavi update [--no-open] [--json]` — update the CLI (global npm/pnpm installs) and check the Chrome extension version; when the extension is behind, opens the Chrome Web Store listing in production or prints the latest testing ZIP URL.

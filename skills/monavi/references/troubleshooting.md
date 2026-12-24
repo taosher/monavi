@@ -5,5 +5,6 @@
 - `APPROVAL_DENIED`: stop and check with the user before starting a new session.
 - `TASK_PAUSED`: keep the session; ask the user to click **Continue** in Chrome or **Resume** in the monavi popup, then run `monavi snapshot`.
 - `DEVICE_OFFLINE`: ask the user to open Chrome and verify the monavi extension shows Connected.
-- `PROTOCOL_VERSION_UNSUPPORTED` / `EXTENSION_UNSUPPORTED`: upgrade both `@zenlix/monavi` and the Chrome extension to v2.0+.
+- `PROTOCOL_VERSION_UNSUPPORTED` / `EXTENSION_UNSUPPORTED`: run `monavi update` to update the CLI and open the Chrome Web Store listing when the extension is behind.
 - Run `monavi doctor` or `monavi diagnose` for a live check of relay latency, credentials, device online status, and extension version.
+- Run `monavi update` to update the CLI and get extension update guidance; for production the extension updates through the Chrome Web Store.
