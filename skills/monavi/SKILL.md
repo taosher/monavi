@@ -63,7 +63,7 @@ monavi tabs close --all
 
 ## Setup and MCP
 
-- `monavi setup` pairs this machine interactively through the browser (guides Chrome extension install if needed, verifies a 6-character code, saves `0600` credentials to `~/.monavi/credentials.json`, and auto-configures detected local Agent MCP clients). Manual pairing via `monavi setup <pairing-code>` is also supported.
+- `monavi setup` pairs this machine interactively through the browser (guides Chrome extension install if needed, verifies a 6-character code, saves `0600` credentials to `~/.monavi/credentials.json`, configures detected local Agent MCP clients, and refreshes the global CLI, Chrome extension check, and `monavi` skill; pass `--no-refresh` to skip). Manual pairing via `monavi setup <pairing-code>` is also supported.
 - `monavi setup --print-mcp-token` prints the ready-to-paste remote cloud MCP JSON with the paired `Bearer <agent-token>`.
 - `monavi mcp --tools plain|execute|all` starts the local stdio MCP server exposing the exact same tools as the CLI and remote cloud MCP.
 - If a credential error or `AUTH_REQUIRED` appears, ask the user to run `monavi setup`.
