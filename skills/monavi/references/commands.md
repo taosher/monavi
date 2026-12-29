@@ -2,9 +2,10 @@
 
 All browser tools are identical across the CLI (`monavi <tool>`), local stdio MCP (`monavi mcp`), and remote cloud MCP (`https://mcp.monavi.app/mcp`).
 
-- `monavi navigate <url>` — open URL (or reuse named tab with `--id <name>`).
-- `monavi snapshot [--interactive-only] [--selector <css>] [--max-nodes <n>]` — compact semantic tree with short refs (`e1`, `e2`...).
-- `monavi click <eN|css> [--force]` — click element with obscuration detection.
+- `monavi navigate [--new-tab] <url>` — open URL in the active tab (pass `--new-tab` for a new tab, or reuse a named tab with `--id <name>`).
+- `monavi back` / `monavi forward` — step through the active tab's browser history (validated against the `http(s)` allowlist).
+- `monavi snapshot [--interactive-only] [--full] [--selector <css>] [--max-nodes <n>]` — compact semantic tree of the current viewport with scroll progress, fold counts, and short refs (`e1`, `e2`...); pass `--full` for the entire page.
+- `monavi click <eN|css> [--force] [--wait-ms <n>]` — click element with wheel reveal-before-action, obscuration detection, and light link navigation settle.
 - `monavi fill <eN|css> <value>` — focus, clear, and fill input (password/OTP masked in output).
 - `monavi type <text> [--ref eN] [--delay <ms>]` — incremental typing.
 - `monavi press <key>` — press key or combo (`Enter`, `Escape`, `Tab`, `Control+a`).
@@ -14,11 +15,11 @@ All browser tools are identical across the CLI (`monavi <tool>`), local stdio MC
 - `monavi dialog <accept|dismiss> [--prompt <text>]`
 - `monavi upload <files...> [--selector <css>]`
 - `monavi eval <expression> [--world isolated|main]`
-- `monavi screenshot [--full-page] [--format jpeg|png] [--out <file>]`
+- `monavi screenshot [--full-page] [--format webp|jpeg|png] [--out <file>]`
 - `monavi network <start|read|stop>` / `monavi console <start|read|stop>`
 - `monavi tabs <list|new|switch|close> [--id <name>] [--keep-open] [--all]`
 - `monavi handoff "<message>"` — pause session for user action in Chrome.
 - `monavi execute "<js>" [--file <path>]` — run JS inside QuickJS WASM sandbox.
 - `monavi search bookmarks <query>` / `monavi search history <query> [--sort recent|frequent]`
 - `monavi -v` / `monavi status` / `monavi diagnose` / `monavi doctor` / `monavi report [--upload]` / `monavi tools`
-- `monavi update [--no-open] [--json]` — update the CLI (global npm/pnpm installs) and check the Chrome extension version; when the extension is behind, opens the Chrome Web Store listing in production or prints the latest testing ZIP URL.
+- `monavi update [--force] [--no-open] [--json]` — update the CLI (global npm/pnpm/Volta installs; `--force` reinstalls even on the latest version), refresh the global `monavi` skill, and check the Chrome extension version; when the extension is behind, opens the `monavi-latest.zip` download and prints `chrome://extensions` Developer mode drag-and-drop instructions.
