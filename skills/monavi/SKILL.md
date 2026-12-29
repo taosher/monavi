@@ -8,6 +8,8 @@ allowed-tools: Bash(monavi:*)
 
 monavi lets you work in the user's real Chrome browser through a single unified toolset shared across CLI, local stdio MCP (`monavi mcp`), and remote cloud MCP (`https://mcp.monavi.app/mcp`).
 
+When monavi MCP tools are available in your tool list (`navigate`, `snapshot`, `click`, `scroll`, etc.), call them directly—they reuse a persistent connection and automatically upgrade to a local fast path when Chrome is on the same machine. In shell-only environments, run the equivalent `monavi <command>` CLI commands shown below (or `monavi execute` for multi-step scripts).
+
 The user stays in control: the first browser command creates a session that the user approves in the monavi Chrome extension. Controlled tabs live in a `monavi · <label>` tab group, and the user can take over or stop the session at any time.
 
 ## When to use monavi
