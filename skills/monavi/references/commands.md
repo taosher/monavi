@@ -21,5 +21,12 @@ All browser tools are identical across the CLI (`monavi <tool>`), local stdio MC
 - `monavi handoff "<message>"` — pause session for user action in Chrome.
 - `monavi execute "<js>" [--file <path>]` — run JS inside QuickJS WASM sandbox.
 - `monavi search bookmarks <query>` / `monavi search history <query> [--sort recent|frequent]`
-- `monavi -v` / `monavi status` / `monavi diagnose` / `monavi doctor` / `monavi report [--upload]` / `monavi tools`
-- `monavi update [--force] [--no-open] [--json]` — update the CLI (global npm/pnpm/Volta installs; `--force` reinstalls even on the latest version), refresh the global `monavi` skill, and check the Chrome extension version; when the extension is behind, opens the `monavi-latest.zip` download and prints `chrome://extensions` Developer mode drag-and-drop instructions.
+- `monavi -v` / `monavi status` / `monavi diagnose` / `monavi doctor` / `monavi tools` — local version, connection status, and read-only diagnostics.
+
+## User-run maintenance & diagnostic commands
+
+These interactive commands are run directly by the user in their own terminal:
+
+- `monavi setup [pairing-code] [--no-configure]` — interactive pairing with the Chrome extension (saves `0600` credentials to `~/.monavi/credentials.json`; pass `--no-configure` to pair without writing local MCP client config entries).
+- `monavi update [--force] [--no-open] [--json]` — interactive command to check for and install CLI and Chrome extension updates.
+- `monavi report [--json] [--upload]` — previews a local redacted diagnostic summary containing only CLI/engine/Node versions, OS/architecture, relay hostname, session count, and redacted error logs (no page contents, cookies, or credentials). Passing `--upload` submits that redacted summary to the user's configured relay (`/v1/reports`) when explicitly requested by the user.

@@ -23,7 +23,7 @@ Local stdio MCP (`monavi mcp`) and remote Streamable HTTP MCP (`https://mcp.mona
 
 ## Remote cloud MCP
 
-Run `monavi setup --print-mcp-token` after pairing to print this configuration with your real `Bearer <agent-token>`:
+To connect a remote MCP client, the user configures the Streamable HTTP endpoint directly in their MCP client settings using their paired agent token (configured outside of agent conversations so credentials remain out of model context):
 
 ```json
 {
@@ -32,7 +32,7 @@ Run `monavi setup --print-mcp-token` after pairing to print this configuration w
       "type": "streamable-http",
       "url": "https://mcp.monavi.app/mcp?tools=all",
       "headers": {
-        "Authorization": "Bearer <agent-token>"
+        "Authorization": "Bearer <YOUR_AGENT_TOKEN>"
       }
     }
   }
